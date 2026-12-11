@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0d1b33">
+  <meta name="description" content="Registre sua presença no curso Saúde Oral iTOP, na ABO Montes Claros.">
+  <title>Lista de presença | Saúde Oral iTOP</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, "Segoe UI", sans-serif;
+      --navy: #0d1b33;
+      --white: #f7faff;
+      --muted: #bdcbe0;
+      --blue: #67b5ff;
+      --line: rgba(170, 202, 240, .22);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 88% 8%, #245588 0%, transparent 39%),
+        radial-gradient(ellipse at 12% 92%, #153d66 0%, transparent 44%),
+        linear-gradient(130deg, #0d1b33 20%, #101f3b 100%);
+      color: var(--white);
+    }
+    .layout {
+      width: min(1120px, 100% - 72px);
+      margin-inline: auto;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+      gap: clamp(34px, 6vw, 94px);
+      align-items: center;
+      padding-block: clamp(42px, 7vw, 90px);
+    }
+    .event { padding: 8px 0; }
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 28px;
+      border: 1px solid #588fc1;
+      border-radius: 50px;
+      padding: 7px 13px;
+      color: #9dcefd;
+      font-size: .875rem;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(4.15rem, 8vw, 7.25rem);
+      line-height: .84;
+      letter-spacing: -.082em;
+      font-weight: 850;
+    }
+    h1 span { color: var(--blue); display: block; margin-top: .11em; }
+    .theme {
+      margin: 28px 0;
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.5;
+      max-width: 22rem;
+    }
+    .metadata {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      padding-top: 23px;
+    }
+    .date {
+      display: grid;
+      flex: 0 0 61px;
+      min-height: 64px;
+      align-content: center;
+      text-align: center;
+      background: var(--blue);
+      border-radius: 13px;
+      color: #0b2039;
+      font-weight: 850;
+      font-size: .8rem;
+      line-height: 1.1;
+      letter-spacing: .08em;
+    }
+    .date strong { font-size: 1.8rem; letter-spacing: -.04em; }
+    .venue { display: grid; gap: 5px; font-size: .98rem; }
+    .venue span { color: var(--muted); font-size: .875rem; }
+    .speaker { margin: 15px 0 0; color: var(--muted); font-size: .875rem; }
+    .glass {
+      border: 1px solid rgba(180, 216, 252, .25);
+      background: linear-gradient(150deg, rgba(151, 197, 250, .15), rgba(110, 155, 211, .065));
+      box-shadow: 0 24px 72px rgba(0, 8, 27, .32), inset 0 1px rgba(255, 255, 255, .065);
+      border-radius: 28px;
+      padding: clamp(24px, 3.2vw, 40px);
+      backdrop-filter: blur(24px);
+    }
+    h2 { margin: 0; font-size: clamp(1.68rem, 3.5vw, 2.32rem); line-height: 1.08; letter-spacing: -.045em; }
+    .intro { margin: 9px 0 22px; color: var(--muted); line-height: 1.45; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    label, legend { font-size: .9rem; font-weight: 680; }
+    legend { margin-bottom: 8px; padding: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .wide { grid-column: 1 / -1; }
+    .field { display: grid; align-content: start; gap: 7px; }
+    .optional { color: var(--muted); font-weight: 450; }
+    .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .choice {
+      min-height: 44px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .choice:has(:checked) { border-color: var(--blue); background: #2d629150; }
+    .choice input { accent-color: var(--blue); width: 1rem; height: 1rem; margin: 0; }
+    input:not([type=radio]), select {
+      width: 100%;
+      min-height: 44px;
+      color: var(--white);
+      background: rgba(6, 17, 35, .52);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font: inherit;
+      font-size: 1rem;
+    }
+    input::placeholder { color: #a3b6d0; opacity: 1; }
+    select {
+      appearance: none;
+      padding-right: 35px;
+      background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: right 17px center, right 12px center;
+      background-size: 5px 5px;
+      background-repeat: no-repeat;
+    }
+    select option { color: var(--white); background: var(--navy); }
+    :focus-visible { outline: 2px solid #a4d3ff; outline-offset: 3px; }
+    .button {
+      border: 0;
+      width: 100%;
+      min-height: 50px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #071b34;
+      padding: 11px 14px;
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color .16s ease;
+    }
+    .button:hover { background: #92cbff; }
+    .button:disabled { opacity: .65; cursor: wait; }
+    .notice { margin: 16px 0 12px; color: var(--muted); font-size: .85rem; line-height: 1.45; }
+    .status { color: #ffccd0; line-height: 1.45; margin: 12px 0 0; }
+    .status:empty { display: none; }
+    .trap { position: absolute; left: -200vw; width: 1px; height: 1px; overflow: hidden; }
+    .result { padding: 32px 0; }
+    .result h2 { margin: 0 0 12px; }
+    .result p { margin: 0; color: var(--muted); line-height: 1.5; }
+    .check {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      color: var(--blue);
+      background: #3b7eb742;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      margin-bottom: 18px;
+      font-size: 1.6rem;
+    }
+    @media (max-width: 820px) {
+      .layout { width: min(590px, 100% - 44px); grid-template-columns: 1fr; gap: 24px; padding-block: 30px; }
+      .event { padding: 0; }
+      .eyebrow { margin-bottom: 16px; }
+      h1 { font-size: clamp(3.35rem, 10vw, 5rem); line-height: .93; }
+      h1 br { display: none; }
+      h1 span { display: inline; }
+      .theme { display: none; }
+      .metadata { margin-top: 18px; padding-top: 12px; }
+      .date { min-height: 50px; flex-basis: 48px; border-radius: 9px; }
+      .date strong { font-size: 1.45rem; }
+      .speaker { margin-top: 10px; }
+    }
+    @media (max-width: 500px) {
+      .layout { width: calc(100% - 32px); }
+      .glass { padding: 21px 17px; border-radius: 20px; }
+      .grid { grid-template-columns: 1fr; gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="layout">
+    <header class="event">
+      <p class="eyebrow">Curso teórico e prático</p>
+      <h1>Saúde <br>Oral <span>iTOP</span></h1>
+      <p class="theme">Higienização e sua importância na prevenção de problemas bucais.</p>
+      <div class="metadata">
+        <time class="date" datetime="2026-12-11" aria-label="11 de dezembro"><strong>11</strong>DEZ</time>
+        <div class="venue"><strong>ABO Montes Claros</strong><span>8h às 12h e 13h às 18h</span></div>
+      </div>
+      <p class="speaker">Prof. Dr. Cornelis Springer</p>
+    </header>
+
+    <section class="glass" aria-labelledby="form-title">
+      <form id="attendance" method="post" action="https://presenca-saude-oral-itop.luizfelipedsf.chatgpt.site/presenca">
+        <h2 id="form-title">Lista de presença</h2>
+        <p class="intro">Preencha seus dados para registrar sua participação.</p>
+
+        <div class="grid">
+          <label class="field wide">Nome completo
+            <input name="name" autocomplete="name" placeholder="Seu nome completo" maxlength="160" required>
+          </label>
+          <label class="field">E-mail
+            <input name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" maxlength="160" required>
+          </label>
+          <label class="field">Celular
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(38) 99999-9999" maxlength="22" required>
+          </label>
+          <label class="field wide">Cidade
+            <input name="city" autocomplete="address-level2" placeholder="Ex.: Montes Claros – MG" maxlength="100" required>
+          </label>
+          <fieldset class="wide" id="profiles">
+            <legend>Perfil</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="profile" value="Profissional" checked> Profissional</label>
+              <label class="choice"><input type="radio" name="profile" value="Estudante"> Estudante</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset class="grid" id="professional-fields" aria-label="Dados profissionais" style="margin-top:14px">
+          <label class="field">CRO
+            <input name="cro" placeholder="Ex.: CRO-MG 12345" maxlength="36" required>
+          </label>
+          <label class="field"><span>Especialidade <span class="optional">(opcional)</span></span>
+            <input name="specialty" placeholder="Ex.: Clínica geral" maxlength="100">
+          </label>
+        </fieldset>
+
+        <fieldset class="grid" id="student-fields" aria-label="Dados acadêmicos" style="margin-top:14px" hidden disabled>
+          <label class="field">Faculdade
+            <input name="college" autocomplete="organization" placeholder="Nome da instituição" maxlength="160" required>
+          </label>
+          <label class="field">Período
+            <select name="period" required>
+              <option value="" disabled selected>Selecione</option>
+              <option>1º período</option>
+              <option>2º período</option>
+              <option>3º período</option>
+              <option>4º período</option>
+              <option>5º período</option>
+              <option>6º período</option>
+              <option>7º período</option>
+              <option>8º período</option>
+              <option>9º período</option>
+              <option>10º período</option>
+              <option>11º período</option>
+              <option>12º período</option>
+              <option>Outro</option>
+            </select>
+          </label>
+        </fieldset>
+
+        <div class="trap" aria-hidden="true">
+          <label>Deixe este campo em branco<input name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="notice" id="data-notice">Os dados serão usados para registrar sua presença. A planilha de respostas é acessível a quem tiver o link.</p>
+        <button class="button" type="submit" aria-describedby="data-notice">Confirmar presença</button>
+        <p id="status" class="status" role="alert"></p>
+      </form>
+
+      <div class="result" id="success" hidden>
+        <span class="check" aria-hidden="true">✓</span>
+        <h2 id="success-title" tabindex="-1">Presença confirmada!</h2>
+        <p>Seu registro foi recebido. Obrigado por participar do Saúde Oral iTOP.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const form = document.querySelector('#attendance');
+    const profiles = document.querySelector('#profiles');
+    const professionalFields = document.querySelector('#professional-fields');
+    const studentFields = document.querySelector('#student-fields');
+    const status = document.querySelector('#status');
+    const button = form.querySelector('button[type="submit"]');
+    const phone = form.elements.phone;
+
+    function showProfileFields() {
+      const isStudent = form.elements.profile.value === 'Estudante';
+      professionalFields.hidden = professionalFields.disabled = isStudent;
+      studentFields.hidden = studentFields.disabled = !isStudent;
+    }
+
+    function phoneDigits(value) {
+      return value.replace(/\D/g, '').replace(/^55(?=\d{11}$)/, '');
+    }
+
+    profiles.addEventListener('change', showProfileFields);
+    showProfileFields();
+
+    phone.addEventListener('input', () => phone.setCustomValidity(''));
+    phone.addEventListener('blur', () => {
+      const digits = phoneDigits(phone.value);
+      if (digits.length === 11) {
+        phone.value = '(' + digits.slice(0, 2) + ') ' + digits.slice(2, 7) + '-' + digits.slice(7);
+      }
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      status.textContent = '';
+      const digits = phoneDigits(phone.value);
+      const isCell = /^[1-9]{2}9\d{8}$/.test(digits);
+      phone.setCustomValidity(isCell ? '' : 'Informe um número de celular com DDD.');
+      if (!form.reportValidity()) return;
+
+      const data = Object.fromEntries(new FormData(form));
+      button.disabled = true;
+      button.textContent = 'Registrando presença…';
+      form.setAttribute('aria-busy', 'true');
+
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+          signal: AbortSignal.timeout(20000)
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) {
+          status.textContent = result.message || 'Não foi possível confirmar o envio. Tente novamente em instantes.';
+          return;
+        }
+        form.reset();
+        form.hidden = true;
+        const success = document.querySelector('#success');
+        success.hidden = false;
+        success.querySelector('h2').focus();
+      } catch {
+        status.textContent = 'Não foi possível confirmar o envio. Confira sua conexão e tente novamente.';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Confirmar presença';
+        form.removeAttribute('aria-busy');
+      }
+    });
+  </script>
+</body>
+</html>
