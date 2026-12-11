@@ -158,7 +158,6 @@
     }
     .button:hover { background: #92cbff; }
     .button:disabled { opacity: .65; cursor: wait; }
-    .notice { margin: 16px 0 12px; color: var(--muted); font-size: .85rem; line-height: 1.45; }
     .status { color: #ffccd0; line-height: 1.45; margin: 12px 0 0; }
     .status:empty { display: none; }
     .trap { position: absolute; left: -200vw; width: 1px; height: 1px; overflow: hidden; }
@@ -274,8 +273,7 @@
         <div class="trap" aria-hidden="true">
           <label>Deixe este campo em branco<input name="website" tabindex="-1" autocomplete="off"></label>
         </div>
-        <p class="notice" id="data-notice">Os dados serão usados para registrar sua presença. A planilha de respostas é acessível a quem tiver o link.</p>
-        <button class="button" type="submit" aria-describedby="data-notice">Confirmar presença</button>
+        <button class="button" type="submit">Confirmar presença</button>
         <p id="status" class="status" role="alert"></p>
       </form>
 
